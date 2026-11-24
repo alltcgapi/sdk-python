@@ -1,0 +1,34 @@
+# Releases go through PyPI trusted publishing (OIDC): no token in the repository. On pypi.org:
+# Publishing → "Add a new pending publisher" with project `alltcgapi`, owner `alltcgapi`, repository
+# `sdk-python`, workflow `publish.yml`, environment `pypi`. The GitHub environment `pypi` must exist
+# in the repository. The file name is part of the trust: rename it and the next release is refused.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag must match the package version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          # _version.py has no imports, so executing it is the exact reading.
+          version=$(python -c "exec(open('src/alltcgapi/_version.py').read()); print(__version__)")
+          if [ "$tag" != "$version" ]; then
+            echo "tag v$tag does not match _version.py ($version)" >&2
+            exit 1
+          fi
+      - run: python -m pip install build
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
