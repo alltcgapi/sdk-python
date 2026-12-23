@@ -5,11 +5,12 @@
     "cache-control": "private, max-age=300",
     "x-request-id": "0000000000000000000000000000001d",
     "x-credits-cost": "4",
-    "x-quota-limit": "800",
-    "x-quota-remaining": "781",
+    "x-quota-limit": "500",
+    "x-quota-remaining": "481",
     "ratelimit-limit": "5",
     "ratelimit-remaining": "4",
     "ratelimit-reset": "1",
+    "x-quota-reset": "2026-12-01T00:00:00Z",
     "etag": "\"pr1c3s-curr3nt\""
   },
   "body": {

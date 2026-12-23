@@ -5,11 +5,12 @@
     "cache-control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
     "x-request-id": "0000000000000000000000000000000b",
     "x-credits-cost": "1",
-    "x-quota-limit": "800",
-    "x-quota-remaining": "789",
+    "x-quota-limit": "500",
+    "x-quota-remaining": "489",
     "ratelimit-limit": "5",
     "ratelimit-remaining": "4",
     "ratelimit-reset": "1",
+    "x-quota-reset": "2026-12-01T00:00:00Z",
     "etag": "\"s34l3d-op01\""
   },
   "body": {

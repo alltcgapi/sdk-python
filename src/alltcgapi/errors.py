@@ -10,8 +10,8 @@ Three errors look alike and are handled in opposite ways:
   the client retries it on its own.
 - ``QuotaExceededError`` (429 ``QUOTA_EXCEEDED``) does not pass by waiting a few seconds: its
   ``Retry-After`` points to midnight UTC or to the renewal. The client never retries it.
-- ``TrialExpiredError`` (403 ``TRIAL_EXPIRED``) never passes: trial credits do not come back, a plan is
-  needed. The client never retries it.
+- ``TrialExpiredError`` (403 ``TRIAL_EXPIRED``) applies to historical or custom trials.
+  The client never retries it.
 """
 
 from __future__ import annotations
@@ -61,8 +61,8 @@ class PermissionDeniedError(AllTcgApiError):
 
 
 class TrialExpiredError(PermissionDeniedError):
-    """403 ``TRIAL_EXPIRED``: the 800 trial credits are used up and do not renew. Waiting and retrying do
-    not help; a plan does (``client.plans()``, or ``details["plans"]``)."""
+    """403 ``TRIAL_EXPIRED`` for a historical or custom trial that has ended or has too few credits.
+    See ``client.plans()`` or ``details["plans"]``."""
 
 
 class NotFoundError(AllTcgApiError):

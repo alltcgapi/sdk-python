@@ -6,8 +6,9 @@
     "x-error-code": "CARD_NOT_FOUND",
     "x-request-id": "00000000000000000000000000000018",
     "x-credits-cost": "1",
-    "x-quota-limit": "800",
-    "x-quota-remaining": "799"
+    "x-quota-limit": "500",
+    "x-quota-remaining": "499",
+    "x-quota-reset": "2026-12-01T00:00:00Z"
   },
   "body": {
     "error": {
