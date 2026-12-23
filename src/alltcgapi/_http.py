@@ -54,7 +54,7 @@ class ResponseInfo:
     credits_cost: int | None
     quota_limit: int | None
     quota_remaining: int | None
-    #: When a paid period renews. Absent on the trial, which does not renew.
+    #: When the period renews, if there is a renewal date.
     quota_reset: str | None
     rate_limit_limit: int | None
     rate_limit_remaining: int | None

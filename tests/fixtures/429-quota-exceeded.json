@@ -7,8 +7,9 @@
     "x-request-id": "0000000000000000000000000000001b",
     "retry-after": "43200",
     "x-credits-cost": "1",
-    "x-quota-limit": "800",
-    "x-quota-remaining": "600"
+    "x-quota-limit": "500",
+    "x-quota-remaining": "450",
+    "x-quota-reset": "2026-12-01T00:00:00Z"
   },
   "body": {
     "error": {

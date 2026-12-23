@@ -10,19 +10,20 @@
     "data": [
       {
         "code": "FREE",
-        "label": "Free trial",
+        "label": "Free",
         "price_month": {
           "amount": 0,
           "currency": "EUR"
         },
         "price_year": null,
-        "credits": 800,
-        "renews": false,
-        "daily_cap": 200,
+        "credits": 500,
+        "renews": true,
+        "daily_cap": 50,
         "rate_limit_rps": 5,
         "rate_limit_rpm": 300,
         "max_keys": 1,
-        "history_days": 7
+        "history_days": 7,
+        "purchasable": false
       },
       {
         "code": "DEVELOPER",
@@ -41,7 +42,8 @@
         "rate_limit_rps": 20,
         "rate_limit_rpm": 1200,
         "max_keys": 20,
-        "history_days": 90
+        "history_days": 90,
+        "purchasable": true
       },
       {
         "code": "GROWTH",
@@ -60,7 +62,8 @@
         "rate_limit_rps": 40,
         "rate_limit_rpm": 2400,
         "max_keys": 30,
-        "history_days": null
+        "history_days": null,
+        "purchasable": true
       },
       {
         "code": "PROFESSIONAL",
@@ -79,7 +82,8 @@
         "rate_limit_rps": 60,
         "rate_limit_rpm": 3600,
         "max_keys": 50,
-        "history_days": null
+        "history_days": null,
+        "purchasable": true
       },
       {
         "code": "ENTERPRISE",
@@ -92,7 +96,8 @@
         "rate_limit_rps": 200,
         "rate_limit_rpm": 12000,
         "max_keys": 100,
-        "history_days": null
+        "history_days": null,
+        "purchasable": false
       }
     ],
     "meta": {

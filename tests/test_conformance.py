@@ -102,9 +102,9 @@ def test_response_info() -> None:
         request_id="00000000000000000000000000000001",
         error_code=None,
         credits_cost=1,
-        quota_limit=800,
-        quota_remaining=799,
-        quota_reset=None,
+        quota_limit=500,
+        quota_remaining=499,
+        quota_reset="2026-12-01T00:00:00Z",
         rate_limit_limit=5,
         rate_limit_remaining=4,
     )
@@ -390,7 +390,12 @@ def test_envelope_unwrap() -> None:
     plans = api("plans").plans()
     assert [p["code"] for p in plans] == ["FREE", "DEVELOPER", "GROWTH", "PROFESSIONAL", "ENTERPRISE"]
     assert plans[0]["price_month"] == {"amount": 0, "currency": "EUR"}
-    assert plans[0]["renews"] is False
+    assert plans[0]["label"] == "Free"
+    assert plans[0]["credits"] == 500
+    assert plans[0]["daily_cap"] == 50
+    assert plans[0]["renews"] is True
+    assert plans[0]["purchasable"] is False
+    assert plans[1]["purchasable"] is True
     assert plans[4]["credits"] is None
 
     assert [lane["lane"] for lane in api("status").status()["refresh"]] == ["catalog", "prices"]
@@ -436,7 +441,7 @@ def test_prices_history() -> None:
         f"/v1/sealed/{box}/prices/history?from=2026-09-01&to=2026-11-19&bucket=month&variant=LOWEST",
     ]
 
-    # The trial key asked for 90 days and reads 7: the answer is shorter and says so, it is not an error.
+    # A Free key asks for 90 days and gets 7, with the field that reports the cut.
     assert card["meta"] == {
         "id": zoro,
         "kind": "card",

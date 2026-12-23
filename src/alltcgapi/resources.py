@@ -179,8 +179,8 @@ class SealedResource:
 
 class PricesResource:
     """Current quotes and their history. Each row says where it comes from (``source``), what it measures
-    (``variant``) and which day it is of (``as_of``, ``date``); amount and currency always travel together
-    and are never converted."""
+    (``variant``) and which day it is of (``as_of``, ``date``); amount and currency always travel together,
+    and the client returns the amount as received."""
 
     def __init__(self, http: HttpClient) -> None:
         self._http = http

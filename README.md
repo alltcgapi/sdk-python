@@ -1,11 +1,11 @@
 # alltcgapi
 
-Python client for [alltcgapi](https://alltcgapi.com/?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python), the trading card game API: nineteen games, one key, one response shape. Cards, sets, sealed products, current prices with their source and their history, for Pokémon, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Flesh and Blood, Star Wars: Unlimited and more.
+Python client for [alltcgapi](https://alltcgapi.com/?utm_source=pypi&utm_medium=owned&utm_campaign=sdk-python), the trading card game API: nineteen games, one key, one response shape. Cards, sets, sealed products, current prices with their source and their history, for Pokémon, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Flesh and Blood, Star Wars: Unlimited and more.
 
 - Sync and async clients over `httpx`, the only dependency.
 - Responses typed as `TypedDict`s, errors typed with `code` and `request_id`.
 - Pagination that follows `links.next` for you.
-- Retries with `Retry-After` on rate limits and 5xx, never on quota or an expired trial.
+- Retries with `Retry-After` on rate limits and 5xx, never on `QUOTA_EXCEEDED` or `TRIAL_EXPIRED`.
 
 ```sh
 pip install alltcgapi
@@ -15,7 +15,9 @@ Python 3.10 or later.
 
 ## Quick start
 
-Get a key from the [free API key page](https://alltcgapi.com/free-api-key?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) and put it in `ALLTCG_API_KEY`.
+Get a key from the [free API key page](https://alltcgapi.com/free-api-key?utm_source=pypi&utm_medium=owned&utm_campaign=sdk-python) and put it in `ALLTCG_API_KEY`.
+
+The free plan covers all 19 games. Verify your email to get 500 credits every month, up to 50 per day. No credit card is required. Commercial use is allowed under the API terms.
 
 ```python
 from alltcgapi import AllTcgApi
@@ -27,7 +29,7 @@ with AllTcgApi() as client:  # reads ALLTCG_API_KEY
     print(card["name"])  # Blue-Eyes White Dragon, the White Phantom Beast
     print(card["set"]["code"], card["rarity"])  # YGO-MAMS Ultra Rare
 
-    # Its current quotes: one row per source, variant and language, never blended or converted.
+    # Its current quotes: one row per price series, each with its own amount and currency.
     for quote in client.prices.card(card["id"]):
         print(quote["source"], quote["variant"], quote["price"]["amount"], quote["price"]["currency"])
 ```
@@ -93,9 +95,9 @@ from alltcgapi import QuotaExceededError, RateLimitedError, TrialExpiredError
 try:
     client.prices.card(card_id)
 except TrialExpiredError:
-    ...  # 403 TRIAL_EXPIRED: the trial credits do not come back. See client.plans().
+    ...  # 403 TRIAL_EXPIRED: a historical or custom trial has ended or run out of credits. See client.plans().
 except QuotaExceededError:
-    ...  # 429 QUOTA_EXCEEDED: the daily cap or the period is used up. Not retried.
+    ...  # 429 QUOTA_EXCEEDED: check details.resets_at if present. Verify your email if the error asks you to.
 except RateLimitedError as error:
     ...  # 429 RATE_LIMITED or CONCURRENCY_LIMIT after the retries ran out; error.retry_after
 ```
@@ -104,7 +106,7 @@ except RateLimitedError as error:
 | --- | --- |
 | `AuthenticationError` | 401: missing, malformed, revoked or expired key |
 | `PermissionDeniedError` | 403: the key may not do this |
-| `TrialExpiredError` | 403 `TRIAL_EXPIRED` (a `PermissionDeniedError`) |
+| `TrialExpiredError` | 403 `TRIAL_EXPIRED` for historical or custom trials (a `PermissionDeniedError`) |
 | `NotFoundError` | 404, or any `*_NOT_FOUND` code |
 | `InvalidRequestError` | 400: unknown or repeated parameter, value outside its vocabulary. `error.param` names it |
 | `RateLimitedError` | 429 `RATE_LIMITED`, `CONCURRENCY_LIMIT`; `retry_after` in seconds |
@@ -167,10 +169,10 @@ The game ids are in `GAME_IDS`: `pokemon`, `yugioh`, `onepiece`, `lorcana`, `dig
 
 ## Links
 
-- [Documentation](https://alltcgapi.com/docs?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
-- [API reference](https://alltcgapi.com/docs/api?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
-- [Pricing](https://alltcgapi.com/pricing?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
-- [Status](https://alltcgapi.com/status?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
+- [Documentation](https://alltcgapi.com/docs?utm_source=pypi&utm_medium=owned&utm_campaign=sdk-python)
+- [API reference](https://alltcgapi.com/docs/api?utm_source=pypi&utm_medium=owned&utm_campaign=sdk-python)
+- [Pricing](https://alltcgapi.com/pricing?utm_source=pypi&utm_medium=owned&utm_campaign=sdk-python)
+- [Status](https://alltcgapi.com/status?utm_source=pypi&utm_medium=owned&utm_campaign=sdk-python)
 
 Game names, card names and card images belong to their owners. alltcgapi is independent and is not endorsed by any game publisher or marketplace.
 

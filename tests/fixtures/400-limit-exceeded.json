@@ -6,8 +6,9 @@
     "x-error-code": "LIMIT_EXCEEDED",
     "x-request-id": "00000000000000000000000000000015",
     "x-credits-cost": "10",
-    "x-quota-limit": "800",
-    "x-quota-remaining": "790"
+    "x-quota-limit": "500",
+    "x-quota-remaining": "490",
+    "x-quota-reset": "2026-12-01T00:00:00Z"
   },
   "body": {
     "error": {

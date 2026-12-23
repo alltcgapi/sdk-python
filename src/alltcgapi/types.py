@@ -67,7 +67,7 @@ Region = Literal["WEST", "EAST"]
 
 
 class Money(TypedDict):
-    """Amount and currency always in the same object, never converted."""
+    """Amount and currency always in the same object. The client returns the amount as received."""
 
     amount: float
     #: ISO 4217.
@@ -278,13 +278,14 @@ class Plan(TypedDict):
     price_year: Money | None
     #: Credits per period; ``None`` means unlimited.
     credits: int | None
-    #: ``False`` on the trial: its credits do not come back.
+    #: Whether the quota renews. For Free it describes the quota after verification.
     renews: bool
     daily_cap: int | None
     rate_limit_rps: int
     rate_limit_rpm: int
     max_keys: int
     history_days: int | None
+    purchasable: bool
 
 
 class RefreshLane(TypedDict):
